@@ -1,0 +1,29 @@
+# Dependencias y compilaciones
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/*.tsbuildinfo
+
+# Configuración local y secretos
+**/.env
+**/.env.*
+!**/.env.example
+
+# Datos locales, respaldos y registros
+**/logs/
+**/*.log
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/backups/
+
+# Certificados privados
+**/*.key
+**/*-key.pem
+**/*private*.pem
+
+# Archivos del sistema y editores
+.DS_Store
+.vscode/
+.idea/
