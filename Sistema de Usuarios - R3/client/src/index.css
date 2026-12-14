@@ -1,0 +1,99 @@
+/*
+ * Archivo: index.css.
+ * Proyecto: C:\Users\matia\OneDrive\Desktop\Sistema de Usuarios - R3\client.
+ * Propósito: Define la presentación visual y los estados de la interfaz del módulo.
+ * Responsabilidad: mantener esta unidad visual separada de la lógica.
+ * Relación: se importa desde los componentes o páginas del módulo.
+ */
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color-scheme: light;
+  --bg:#edf5ed; --surface:#e3f0e5; --text:#1e3929; --muted:#375a45;
+  --accent:#285d41; --button:#d2e9d7; --hover:#bce0c6; --border:#739c7e;
+  --control-border:#62816c; --input:#f8fcf8; --red:#a1232c; --red-bg:#fbe9e9;
+  --shadow:0 .5rem 1.125rem rgb(38 79 50 / 12%);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#15231b; --surface:#243b2c; --text:#e3f2e6; --muted:#b8d5bd;
+  --accent:#a1d2af; --button:#2b4d37; --hover:#355f43; --border:#6a9477;
+  --control-border:#6a9477; --input:#192c20; --red:#ffb3b8; --red-bg:#50252c;
+  --shadow:0 .5rem 1.125rem rgb(8 26 13 / 35%);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button,.button{min-height:42px;border:1px solid var(--control-border);border-radius:.65rem;padding:.65rem 1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+button{color:inherit;background:var(--button)}
+a{color:var(--accent);text-underline-offset:.2rem}
+button:hover,.button:hover{background:var(--hover)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.primary:hover{background:var(--accent);filter:brightness(.93)}
+.neutral{background:transparent;color:var(--text)}
+.danger{background:#b62636;color:#fff;border-color:#b62636}
+.danger:hover{background:#941d2a}
+.danger-outline{background:transparent;color:var(--red);border-color:var(--red)}
+.danger-outline:hover{background:var(--red-bg)}
+.navbar{border-bottom:1px solid var(--border);background:var(--surface)}
+.nav-inner{max-width:1180px;margin:auto;min-height:76px;padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-size:1.25rem}
+.brand svg{width:34px;height:34px;flex-shrink:0}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:.95rem}
+.theme-button{width:42px;padding:.4rem;font-size:1.4rem}
+main{max-width:1180px;padding:2rem 1.5rem 4rem;margin:0 auto}
+.panel{max-width:700px;margin:1rem auto;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:clamp(1rem,3vw,2rem);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.auth{max-width:480px}
+.wide{max-width:none}
+h1{font-size:clamp(1.6rem,4vw,2rem);margin:0 0 1.5rem;line-height:1.2}
+h2{font-size:1.2rem}
+.field{margin-bottom:1rem;min-width:0}
+.field label{display:block;font-weight:700;margin-bottom:.4rem}
+input,select,textarea{display:block;width:100%;max-width:100%;padding:.7rem .8rem;border:1px solid var(--control-border);border-radius:.6rem;background:var(--input);color:var(--text);min-height:44px}
+textarea{resize:vertical}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--red)}
+.password-field{display:flex;align-items:stretch;gap:.4rem}
+.password-field input{min-width:0}
+.password-field button{font-size:.85rem;padding:.5rem;flex-shrink:0;white-space:nowrap}
+.field-error{margin:.4rem 0 0;font-size:.9rem;color:var(--red)}
+.notice{padding:.85rem;border-radius:.6rem;border:1px solid var(--border);background:var(--button);overflow-wrap:anywhere}
+.error{color:var(--red);border-color:var(--red);background:var(--red-bg)}
+.muted{color:var(--muted);font-size:.9rem}
+.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1.2rem}
+.link-button{display:block;border:0;background:transparent;color:var(--accent);padding:.6rem 0;text-decoration:underline}
+.avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:64px;height:64px;background:var(--button);border:1px solid var(--border);color:var(--accent);font-size:1.35rem;font-weight:700}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.7rem}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+.bio{white-space:pre-wrap;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1.5rem}
+.stats>div{border:1px solid var(--border);border-radius:.7rem;padding:.85rem}
+.stats span{display:block;font-size:.9rem;color:var(--muted)}
+.stats strong{font-size:1.7rem}
+.filters{display:flex;gap:.8rem;align-items:flex-end;flex-wrap:wrap}
+.filters .field{flex:1 1 170px;margin:0}
+.user-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+.user-card{border:1px solid var(--border);border-radius:.8rem;padding:1rem;min-width:0;overflow-wrap:anywhere;background:var(--input)}
+.user-card p{margin:.5rem 0}
+.pagination{justify-content:center}
+.table-scroll{overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--border)}
+dialog{max-width:calc(100% - 2rem);width:480px;max-height:calc(100dvh - 2rem);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgb(0 15 5 / 60%)}
+@media(max-width:600px){
+ .nav-inner{padding:.75rem 1rem;align-items:flex-start}
+ nav{gap:.5rem}
+ nav a{font-size:.85rem}
+ main{padding:1.2rem .75rem 2rem}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dl{grid-template-columns:1fr;gap:.3rem}
+ dd{margin-bottom:.8rem}
+ .actions>.button,.actions>button{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
